@@ -415,13 +415,15 @@ def _ensure_ai_rec_table(conn):
         conn.execute("ALTER TABLE ai_recommendations ADD COLUMN confidence_pct REAL DEFAULT 78.0")
     conn.commit()
 
+BASE_DIR = Path(__file__).resolve().parent
+DB_PATH = BASE_DIR / "data" / "psx_market.db"
+
+
 def _extract_and_save_chat_tips(reply_text: str, user_question: str = ""):
     import sqlite3
     from datetime import datetime
     from pathlib import Path
 
-BASE_DIR = Path(__file__).resolve().parent
-DB_PATH = BASE_DIR / "data" / "psx_market.db"
 
 
     if not reply_text or len(reply_text.strip()) < 10:
@@ -1245,7 +1247,7 @@ with tab3:
                     ))
                 except Exception as e:
                     reply = f"PSX AI Connection Error: {e}"
-                
+
                 st.session_state["psx_chat_history"].append({"role": "assistant", "content": reply})
                 captured_tips = _extract_and_save_chat_tips(reply, user_q)
                 if captured_tips:
