@@ -420,10 +420,14 @@ def _extract_and_save_chat_tips(reply_text: str, user_question: str = ""):
     from datetime import datetime
     from pathlib import Path
 
+BASE_DIR = Path(__file__).resolve().parent
+DB_PATH = BASE_DIR / "data" / "psx_market.db"
+
+
     if not reply_text or len(reply_text.strip()) < 10:
         return []
 
-    db_file = Path("data/psx_market.db")
+    db_file = DB_PATH
     db_file.parent.mkdir(parents=True, exist_ok=True)
     today_ymd = datetime.now().strftime("%Y-%m-%d")
 
@@ -611,7 +615,7 @@ def _sync_and_load_recommendations(check_live: bool = False):
     from datetime import datetime
     from pathlib import Path
 
-    db_file = Path("data/psx_market.db")
+    db_file = DB_PATH
     if not db_file.exists():
         return [], "data/psx_market.db nahi mili."
 
@@ -718,7 +722,7 @@ def _build_detailed_financial_brief():
     import sqlite3
     from pathlib import Path
 
-    db_file = Path("data/psx_market.db")
+    db_file = DB_PATH
     if not db_file.exists():
         return []
 
@@ -846,7 +850,7 @@ with tab1:
         from datetime import datetime
         from concurrent.futures import ThreadPoolExecutor
 
-        db_file = Path("data/psx_market.db")
+        db_file = DB_PATH
         if not db_file.exists():
             return [], "data/psx_market.db file nahi mili."
 
@@ -1479,3 +1483,25 @@ with tab6:
             else:
                 st.info("Is filter ke mutabiq koi active call maujood nahi hai.")
 
+
+import streamlit as st
+st.markdown("""
+<style>
+button[data-baseweb="tab"] {
+    color: #e5e7eb !important;
+    opacity: 1 !important;
+}
+button[data-baseweb="tab"][aria-selected="true"] {
+    color: #ffffff !important;
+    font-weight: 600 !important;
+}
+[data-testid="stMain"] label,
+[data-testid="stMain"] .stMarkdown p {
+    color: #f3f4f6 !important;
+}
+[class*="watermark"] {
+    pointer-events: none !important;
+    opacity: 0.05 !important;
+}
+</style>
+""", unsafe_allow_html=True)
